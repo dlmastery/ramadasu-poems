@@ -10,9 +10,9 @@ const deityArt = new Map([
   [primaryDeity, "venkateswara"], ["వేంకట కృష్ణుడు", "krishna"],
   ["వేంకట రాముడు", "rama"], ["నరసింహుడు", "narasimha"],
   ["వేంకట విష్ణువు", "vishnu"], ["విశ్వేశ్వరుడు", "shiva"],
-  ["గోవిందుడు", "balakrishna"], ["వేంకట నారాయణుడు", "lakshmi"],
-  ["శ్రీకూర్ముడు", "kurma"], ["సీతారాములు", "sita"], ["వేంకట హరి", "vishnu"],
-  ["రాధాకృష్ణులు", "radha"], ["వేంగమాంబ", "tulasi"]
+  ["గోవిందుడు", "balakrishna"], ["వేంకట నారాయణుడు", "vishnu"],
+  ["శ్రీకూర్ముడు", "kurma"], ["సీతారాములు", "rama"], ["వేంకట హరి", "vishnu"],
+  ["రాధాకృష్ణులు", "radha"], ["వేంగమాంబ", "t_devotion"]
 ]);
 const themes = {
   surrender: ["శరణాగతి", "Surrender"], plea: ["విన్నపం", "Plea"],
