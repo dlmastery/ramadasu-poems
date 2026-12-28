@@ -91,3 +91,4 @@
 .tabs a[aria-current]{background:#7a1128;color:#fff;border-color:#7a1128}.tabs a{flex:none;color:#5a1620;font-size:17px}.more-h{margin-top:40px}.wall h2{color:#7a1128;margin-bottom:14px}
 .clips{max-width:1280px;margin:24px auto 0;padding:0 clamp(10px,3vw,30px)}.clips h3{color:var(--gold);font-size:24px;margin:18px 0 10px}
 .year{margin-bottom:22px}.shelf .seal{white-space:nowrap}
+.subs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}.subs a{flex:1 1 200px;text-decoration:none;text-align:center;border:2px solid #b8862b;border-radius:40px 40px 12px 12px;background:#fffaf0;color:#5a1620;padding:14px 12px 10px}.subs a[aria-current]{background:#7a1128;color:#fff;border-color:#f6b32c}.subs b{display:block;font:400 22px/1.4 H,serif}.subs small{font-size:15px}
