@@ -92,3 +92,6 @@
 .clips{max-width:1280px;margin:24px auto 0;padding:0 clamp(10px,3vw,30px)}.clips h3{color:var(--gold);font-size:24px;margin:18px 0 10px}
 .year{margin-bottom:22px}.shelf .seal{white-space:nowrap}
 .subs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}.subs a{flex:1 1 200px;text-decoration:none;text-align:center;border:2px solid #b8862b;border-radius:40px 40px 12px 12px;background:#fffaf0;color:#5a1620;padding:14px 12px 10px}.subs a[aria-current]{background:#7a1128;color:#fff;border-color:#f6b32c}.subs b{display:block;font:400 22px/1.4 H,serif}.subs small{font-size:15px}
+.poet{background:#fbf0d9;border-top:4px solid #b8862b;border-bottom:4px solid #b8862b}.poet h3{font-size:28px;color:#7a1128;margin:18px 0 6px}.poet p{max-width:52em;margin-bottom:8px}.poet .row{margin-top:14px;color:#7a1128}
+.books7{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0;margin:12px 0 0;counter-reset:b;list-style:none}.books7 li{counter-increment:b;border-left:10px solid #7a1128;border-radius:4px 12px 12px 4px;background:#fffaf0;box-shadow:0 6px 14px -8px #0009;padding:14px 14px 12px}.books7 li::before{content:counter(b);color:#b8862b;font:700 16px system-ui}.books7 span{display:block;font:400 21px/1.45 H,serif;color:#6d0f26}.books7 small{font-size:15px;color:#7d5648}
+@media print{.clips,.player,footer,.songnav{display:none!important}}
