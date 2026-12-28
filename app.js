@@ -1,7 +1,7 @@
 'use strict';
 const main=document.getElementById('main'),$=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)');
 // every piece of data goes in as text, never as markup
-function h(tag,a,...kids){const e=document.createElement(tag);for(const k in a||{}){if(a[k]==null)continue;if(k==='class')e.className=a[k];else if(k.startsWith('on'))e[k]=a[k];else e.setAttribute(k,a[k])}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+function h(tag,a,...kids){const e=document.createElement(tag);for(const k in a||{}){if(a[k]==null)continue;if(k==='class')e.className=a[k];else if(k.startsWith('on'))e[k]=a[k];else e.setAttribute(k,a[k])}e.append(...kids.flat(Infinity).filter(x=>x!=null&&x!==false));return e}
 const svg=(m,c)=>{const t=document.createElement('template');t.innerHTML=`<svg class="${c}" ${m}</svg>`;return t.content.firstChild};
 const bi=(t,e)=>[h('span',{class:'tl',lang:'te'},t),h('span',{class:'el'},e)];
 const ORN=()=>svg('viewBox="0 0 220 26" aria-hidden="true"><path d="M4 13H82M138 13H216" stroke="currentColor" stroke-width="1.6"/><path d="M110 2c7 6 7 16 0 22c-7-6-7-16 0-22zM96 7c8 0 12 5 13 14c-8 0-13-5-13-14zM124 7c0 9-5 14-13 14c1-9 5-14 13-14z" fill="currentColor"/>','orn');
@@ -27,30 +27,61 @@ const inBook=k=>VB.find(b=>b.key===k);
 const collect=(kind,key)=>kind==='v'?(inBook(key)?.home||[]).map(n=>by.get(n)):D.filter(p=>kind==='deity'?p.deity===key:kind==='occasion'?p.occasion===key:kind==='theme'?p.themes.includes(key):p.date.startsWith(key));
 const TONE=['#7a1d2b','#8a3a0c','#6b3f12','#7a2450','#233a78','#8a1c12','#5a2a70','#1f5d45','#135462','#6b1626','#27505f','#3d5a24','#27406e'];
 const VCOVER={'beauty-and-darshan':'venkateswara','seven-hills':'hero','vahanas-and-festivals':'t_festival','sevas-and-love':'lakshmi','avataras-and-glory':'kurma','power-of-the-name':'t_devotion','friendly-quarrel':'t_plea',surrender:'t_surrender','inner-lord':'t_darshan','faults-and-pleas':'t_self-reproach','maya-and-mind':'t_the-mind','samsara-and-detachment':'t_self-reproach','birth-death-moksha':'t_liberation'};
-function colInfo(kind,key){const L=collect(kind,key),first=L.find(own),face=first?thumb(first.n):L[0]?small(L[0]):'pics/t_devotion.jpg';
- if(kind==='v'){const b=inBook(key),x=VCOVER[key]||'venkateswara';return{te:b?.te,en:b?.en,line:b?.line,line_te:b?.line_te,c:TONE[VB.indexOf(b)%TONE.length],pic:first?thumb(first.n):ip(x),big:first?pic(first.n):ip(x),L}}
- const big=first?pic(first.n):L[0]?art(L[0]):face;
- if(kind==='deity')return{te:key,en:L[0]?.deity_en||'',c:look(key)[1],pic:face,big,L};
- if(kind==='occasion'){const f=FEST[key]||[key,'#6b1626'];return{te:f[0],en:key,c:f[1],pic:face,big,L}}
- if(kind==='theme')return{te:THEME[key]||key,en:key,c:'#5a2a30',pic:`pics/t_${key}.jpg`,big:`pics/t_${key}.jpg`,L};
- return{te:monthName(key),en:monthEn(key),c:['#7a1d2b','#14505a','#1f5d45','#8a3a0c','#5a2a70','#27406e'][+key.slice(5)%6],pic:face,big,L}}
-const keys=kind=>{const k=[...new Set(D.map(p=>kind==='deity'?p.deity:kind==='occasion'?p.occasion:p.date.slice(0,7)).filter(Boolean))];if(kind==='theme')return Object.keys(THEME).filter(t=>collect('theme',t).length);return kind==='month'?k.sort():k.sort((a,b)=>collect(kind,b).filter(own).length-collect(kind,a).filter(own).length||collect(kind,b).length-collect(kind,a).length)};
-const cHref=(kind,key)=>kind==='v'?`#/v/${key}`:kind==='deity'&&key===VENK?'#/v':`#/c/${kind}/${encodeURIComponent(key)}`;
-// ---------- the shelf
-const cover=(href,c,te,sub,src,soon)=>h('a',{class:'bk'+(soon?' soon':''),href,style:`--d:${c}`},h('div',{class:'cv'},h('b',{lang:'te'},te),h('small',{},sub),h('div',{class:'arch'},h('img',{src,alt:'',loading:'lazy'}))));
-function shelfBand(id,te,en,items){return h('section',{class:'band',id},h('h2',{lang:'te'},te),h('p',{},en),h('div',{class:'shelf'},items))}
+function colInfo(kind,key){const L=collect(kind,key);
+ if(kind==='v'){const b=inBook(key);return{te:b?.te,en:b?.en,line:b?.line,line_te:b?.line_te,c:TONE[VB.indexOf(b)%TONE.length],L,also:b?b.also.map(n=>by.get(n)):[]}}
+ if(kind==='all')return{te:'అన్ని సంకీర్తనలు',en:'All songs',c:'#4a1220',L:D};
+ if(kind==='deity')return{te:key,en:L[0]?.deity_en||'',c:look(key)[1],L};
+ if(kind==='occasion'){const f=FEST[key]||[key,'#6b1626'];return{te:f[0],en:key,c:f[1],L}}
+ if(kind==='theme')return{te:THEME[key]||key,en:key,c:'#5a2a30',L};
+ return{te:monthName(key),en:monthEn(key),c:['#7a1d2b','#14505a','#1f5d45','#8a3a0c','#5a2a70','#27406e'][+key.slice(5)%6],L}}
+const keys=kind=>{const k=[...new Set(D.map(p=>kind==='deity'?p.deity:kind==='occasion'?p.occasion:p.date.slice(0,7)).filter(Boolean))];if(kind==='theme')return Object.keys(THEME).filter(t=>collect('theme',t).length);return kind==='month'?k.sort():k.sort((a,b)=>collect(kind,b).length-collect(kind,a).length)};
+const cHref=(kind,key)=>kind==='all'?'#/all':kind==='v'?`#/v/${key}`:kind==='deity'&&key===VENK?'#/v':`#/c/${kind}/${encodeURIComponent(key)}`;
 const count=n=>`${n} సంకీర్తన${n>1?'లు':''}`;
-const vCovers=()=>VB.map(b=>{const x=colInfo('v',b.key);return cover(cHref('v',b.key),x.c,x.te,[x.en,h('br'),count(x.L.length)],x.pic)});
-function venkShelf(){document.body.style.setProperty('--c','#6b1626');
- main.replaceChildren(h('section',{class:'band vhead'},h('h2',{lang:'te'},'శ్రీ వేంకటేశ్వరుని సంకీర్తన పుస్తకాలు'),h('p',{},`The books of Sri Venkateswara · ${VB.length} books, ${collect('deity',VENK).length} songs`),h('div',{class:'shelf wide'},VB.map(b=>{const x=colInfo('v',b.key);return h('a',{class:'bk',href:cHref('v',b.key),style:`--d:${x.c}`},h('div',{class:'cv'},h('b',{lang:'te'},x.te),h('small',{},x.en),h('div',{class:'arch'},h('img',{src:x.pic,alt:'',loading:'lazy'}))),h('p',{class:'bl'},h('span',{lang:'te'},x.line_te),h('span',{},x.line),h('i',{},count(x.L.length))))}))));scrollTo(0,0)}
-function library(go){document.body.style.setProperty('--c','#4a1220');
+// ---------- shelves: one book stands for one sankeertana
+const VIDEO={has:()=>false};   // filled when the channel's videos are linked
+const CROPS=[['50% 20%',1.07],['50% 0%',1.45],['20% 40%',1.3],['80% 40%',1.3],['50% 70%',1.35]];
+const seen=[];
+const bookOf=(p,kind,key)=>{const src=small(p),same=own(p)?0:seen.filter(x=>x===src).length;seen.push(src);if(seen.length>7)seen.shift();
+ const [pos,z]=own(p)?['50% 15%',1]:CROPS[same%CROPS.length];
+ return h('a',{class:'bk f'+((p.n+same)%4),href:'#/p/'+p.n,'data-n':p.n,style:`--d:${look(p.deity)[1]}`,onclick:()=>setCtx({kind,key}),'aria-label':`${p.n} ${p.title}`},h('div',{class:'cv'},h('img',{src,alt:'',loading:'lazy',style:`object-position:${pos};transform:scale(${z});transform-origin:${pos}`}),h('span',{class:'seal'},String(p.n)),VIDEO.has(p.n)?h('span',{class:'play','aria-label':'Video'},'▶'):null,h('span',{class:'ttl'},h('b',{lang:'te'},p.title),h('small',{},p.title_en))))};
+// the painted banner and the painted door of a shelf
+const DOOR={'beauty-and-darshan':3970,'seven-hills':'hero','vahanas-and-festivals':4055,'sevas-and-love':'lakshmi','avataras-and-glory':4172,'power-of-the-name':'t_devotion','friendly-quarrel':'t_plea',surrender:'t_surrender','inner-lord':'t_darshan','faults-and-pleas':'t_self-reproach','maya-and-mind':'t_the-mind','samsara-and-detachment':3968,'birth-death-moksha':'t_liberation'};
+function face(kind,key){const x=kind==='v'?DOOR[key]:kind==='theme'?`t_${key}`:null;
+ if(typeof x==='number'&&PAINTED.includes(x))return pic(x);if(typeof x==='string')return ip(x);
+ if(kind==='all')return'pics/hero.jpg';const L=collect(kind,key),p=L.find(own);if(p)return pic(p.n);
+ if(kind==='deity')return`pics/${look(key)[0]}.jpg`;return L[0]?art(L[0]):'pics/hero.jpg'}
+const door=b=>{const x=colInfo('v',b.key);return h('a',{class:'door',href:cHref('v',b.key),style:`--d:${x.c}`},h('span',{class:'gate'},h('img',{src:face('v',b.key),alt:'',loading:'lazy'})),h('span',{class:'plaque'},h('b',{lang:'te'},x.te),h('small',{},x.en),h('i',{},count(x.L.length))))};
+// 25 books at a time, the next 25 as the reader reaches the end
+let watchers=[];
+function stock(L,kind,key){const box=h('div',{class:'shelf'}),more=h('button',{class:'more'},'ఇంకా చూపు · Show more'),wrap=h('div',{},box,more);let k=0;
+ const add=()=>{box.append(...L.slice(k,k+25).map(p=>bookOf(p,kind,key)));k+=25;if(k>=L.length){more.remove();o.disconnect()}};
+ const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.unobserve(more);add();if(k<L.length)setTimeout(()=>o.observe(more),60)}},{rootMargin:'400px'});watchers.push(o);more.onclick=add;add();if(k<L.length)o.observe(more);return wrap}
+// a number typed here opens that book
+function finder(onText){const i=h('input',{type:'search',inputmode:'search',placeholder:'సంఖ్య లేదా పదం · number or word','aria-label':'Search songs'});
+ const go=()=>{const q=i.value.trim();if(/^\d{4}$/.test(q)&&by.has(+q)){setCtx({kind:'all',key:''});location.hash='#/p/'+q;return true}return false};
+ i.oninput=()=>{if(!go())onText(i.value.trim().toLowerCase())};i.onkeydown=e=>{if(e.key==='Enter')go()};return i}
+const banner=(src,c,te,en,line,line_te,back)=>h('header',{class:'banner',style:`--d:${c}`},h('img',{src,alt:''}),h('div',{},back,h('h2',{lang:'te'},te),h('p',{},en),line?h('p',{class:'sl'},h('span',{lang:'te'},line_te),h('span',{},line)):null));
+function shelfPage(kind,key){const x=colInfo(kind,key);if(!x.L.length)return library();setCtx({kind,key});document.body.style.setProperty('--c',x.c);
+ const body=h('div',{}),match=q=>x.L.filter(p=>!q||`${p.n} ${p.title} ${p.title_en} ${p.text}`.toLowerCase().includes(q));
+ const draw=q=>{watchers.forEach(o=>o.disconnect());watchers=[];const L=match(q);body.replaceChildren(L.length?stock(L,kind,key):h('p',{},'ఏమీ దొరకలేదు · Nothing found'),x.also?.length&&!q?h('div',{class:'also'},h('h3',{},'ఇవి కూడా చూడండి · See also'),stock(x.also,kind,key)):'')};
+ const back=h('a',{class:'btn',href:kind==='v'?'#/v':'#/'},kind==='v'?'‹ అన్ని ద్వారాలు · All shelves':'‹ గ్రంథాలయం · Library');
+ main.replaceChildren(banner(face(kind,key),x.c,x.te,`${x.en} · ${count(x.L.length)}`,x.line,x.line_te,back),h('section',{class:'band wall'},finder(draw),body));seen.length=0;draw('');scrollTo(0,0)}
+// a row of one shelf, with the way to the whole of it
+function row(kind,key,n=6){const x=colInfo(kind,key);return h('div',{class:'rowshelf'},h('a',{class:'rowhead',href:cHref(kind,key)},h('h3',{lang:'te'},x.te),h('span',{},`${x.en} · ${count(x.L.length)} ›`)),h('div',{class:'shelf strip'},x.L.slice(0,n).map(p=>bookOf(p,kind,key))))}
+const signs=(kind,list)=>h('div',{class:'signs'},list.map(k=>{const x=colInfo(kind,k);return h('a',{href:cHref(kind,k),style:`--d:${x.c}`},h('b',{lang:'te'},x.te),h('span',{},`${x.en} · ${x.L.length}`))}));
+const band=(id,te,en,...body)=>h('section',{class:'band',id},h('h2',{lang:'te'},te),h('p',{},en),body);
+function venkShelf(){seen.length=0;document.body.style.setProperty('--c','#6b1626');
+ main.replaceChildren(banner(ip('venkateswara'),'#6b1626','శ్రీ వేంకటేశ్వరుని ద్వారాలు',`${VB.length} shelves · ${collect('deity',VENK).length} books`,null,null,h('a',{class:'btn',href:'#/'},'‹ గ్రంథాలయం · Library')),h('section',{class:'band wall'},finder(q=>{}),h('div',{class:'doors'},VB.map(door))));scrollTo(0,0)}
+function library(go){seen.length=0;document.body.style.setProperty('--c','#4a1220');
  const S=PAINTED.map(n=>by.get(n)).filter(Boolean).reverse();let i=0;const stage=h('div',{});
  const draw=()=>{const p=S[i];stage.replaceChildren(h('a',{class:'ob',href:'#/p/'+p.n,'aria-label':p.title},h('div',{},img(pic(p.n),''),h('section',{},h('b',{lang:'te'},p.title),ORN(),h('span',{},p.title_en)))),h('div',{class:'row',style:'justify-content:center;margin-top:18px'},h('button',{onclick:()=>{i=(i+S.length-1)%S.length;draw()},'aria-label':'Previous'},'‹'),h('button',{onclick:()=>{i=(i+1)%S.length;draw()},'aria-label':'Next'},'›')))};draw();
- const col=kind=>keys(kind).map(k=>{const x=colInfo(kind,k);return cover(cHref(kind,k),x.c,x.te,count(x.L.length),x.pic)});
- main.replaceChildren(h('section',{class:'hero'},h('div',{},h('h1',{lang:'te'},'గ్రంథాలయం',h('small',{},'The library of sankeertanas')),h('p',{},`ప్రతి సంకీర్తనకు ఒక బొమ్మల పుస్తకం. A picture book for each of ${D.length} songs.`),h('a',{class:'btn gold',href:'#/p/'+S[0].n},'పుస్తకం తెరవండి · Open a book'),' ',h('a',{class:'btn',href:'#/all'},'అన్ని సంకీర్తనలు · All songs')),stage),
-  shelfBand('new','కొత్త బొమ్మల పుస్తకాలు','The newest painted books',S.slice(0,10).map(p=>cover('#/p/'+p.n,look(p.deity)[1],p.title.split(' ').slice(0,3).join(' '),p.deity_en,thumb(p.n)))),
-  shelfBand('venk','శ్రీ వేంకటేశ్వరుని పుస్తకాలు','The books of Sri Venkateswara, by what the songs say',vCovers()),
-  shelfBand('deity','దైవాల వారీగా','Books by deity',col('deity')),shelfBand('occasion','పండుగలు, వాహనాలు','Books by festival and vahana',col('occasion')),shelfBand('theme','భావాల వారీగా','Books by theme',col('theme')),shelfBand('month','నెలల వారీగా','Books by month',col('month')));
+ main.replaceChildren(h('section',{class:'hero'},h('div',{},h('h1',{lang:'te'},'గ్రంథాలయం',h('small',{},'The library of sankeertanas')),h('p',{},`ప్రతి సంకీర్తన ఒక బొమ్మల పుస్తకం. ${D.length} books, one for each sankeertana.`),finder(q=>{}),h('div',{class:'row'},h('a',{class:'btn gold',href:'#/p/'+S[0].n},'పుస్తకం తెరవండి · Open a book'),h('a',{class:'btn',href:'#/all'},'అన్ని పుస్తకాలు · All books'))),stage),
+  band('venk','శ్రీ వేంకటేశ్వరుని ద్వారాలు','The doors of Sri Venkateswara',h('div',{class:'doors'},VB.map(door))),
+  band('venkrows','శ్రీ వేంకటేశ్వరుని పుస్తకాలు','His books, shelf by shelf',VB.map(b=>row('v',b.key))),
+  band('deity','ఇతర దైవాలు','Other deities',keys('deity').filter(k=>k!==VENK).map(k=>row('deity',k))),
+  band('occasion','పండుగలు, వాహనాలు','Shelves by festival and vahana',signs('occasion',keys('occasion'))),
+  band('theme','భావాలు','Shelves by mood',signs('theme',keys('theme'))),
+  band('month','నెలలు','Shelves by month',signs('month',keys('month'))));
  if(go)document.getElementById(go)?.scrollIntoView();else scrollTo(0,0)}
 // ---------- the poem's own lines, character for character
 function verse(text,cls){const box=h('div',{class:'verse '+cls,lang:'te'});for(const line of text.split(/(?<=\n)/)){const nl=line.endsWith('\n'),body=nl?line.slice(0,-1):line,lead=body.match(/^\s*/)[0];const row=h('span',{class:'pl'+(body.includes('//')?' rf':'')},lead?h('span',{class:'sp'},lead):null,body.slice(lead.length),nl?h('span',{class:'nl'},'\n'):null);box.append(row)}return box}
@@ -86,42 +117,34 @@ function openBook({color,src,te,en,tabs,spreads}){
  spreads[0].classList.add('cur');main.replaceChildren(root);let l='both';try{l=localStorage.getItem('ramadasu-lang')||'both'}catch{}lang(l);mark();scrollTo(0,0);
  let t;if(still.matches)lid.remove();else{setTimeout(()=>lid.classList.add('open'),500);t=setTimeout(()=>lid.remove(),2800)}
  stop=()=>{removeEventListener('keydown',key);clearTimeout(t)};return{next:()=>show(at+1)}}
-function context(p){if(CTX){const b=CTX.kind==='v'&&inBook(CTX.key);const L=b?[...b.home,...b.also].map(n=>by.get(n)):collect(CTX.kind,CTX.key);if(L.includes(p))return{...CTX,L}}
+function context(p){if(CTX){const x=colInfo(CTX.kind,CTX.key),L=[...x.L,...(x.also||[])];if(L.includes(p))return{...CTX,L}}
  const c=HOME[p.n]?{kind:'v',key:HOME[p.n]}:{kind:'deity',key:p.deity};return{...c,L:collect(c.kind,c.key)}}
 function song(p){const{blocks,colo}=parts(p.text),en=p.en.split(/\n\s*\n/).filter(x=>x.trim()),match=en.length===blocks.length,src=art(p);let book;
- const x=context(p),L=x.L,k=L.indexOf(p),info=colInfo(x.kind,x.key),prev=L[(k+L.length-1)%L.length],next=L[(k+1)%L.length];
- const spreads=[spread('cover',page('l plate',painting(src,'')),page('r',h('div',{class:'tpage'},h('p',{class:'big'},'॥ శ్రీ ॥'),svg('viewBox="-60 -60 120 120" aria-hidden="true"><use href="#lotus"/>','em'),h('h1',{lang:'te'},p.title),h('span',{class:'en2'},p.title_en),ORN(),h('small',{},`${p.deity} · ${p.deity_en}`),h('small',{},`సంకీర్తన ${p.n} · ${p.date}`),h('div',{class:'tb'},h('button',{class:'gold',onclick:()=>book.next()},bi('పుస్తకం తెరవండి','Turn the page')),h('button',{onclick:()=>print()},bi('ముద్రించండి','Print'))))))];
+ const x=context(p),L=x.L,k=L.indexOf(p),info=colInfo(x.kind,x.key),prev=L[(k+L.length-1)%L.length],next=L[(k+1)%L.length],back=cHref(x.kind,x.key);
+ const spreads=[spread('cover',page('l plate',painting(src,'')),page('r',h('div',{class:'tpage'},h('p',{class:'num'},String(p.n)),h('h1',{lang:'te'},p.title),h('span',{class:'en2'},p.title_en),ORN(),h('small',{},`${p.deity} · ${p.deity_en}`),h('small',{},p.date),h('div',{class:'tb'},h('button',{class:'gold',onclick:()=>book.next()},bi('పుస్తకం తెరవండి','Turn the page')),h('button',{onclick:()=>print()},bi('ముద్రించండి','Print'))))))];
  blocks.forEach((b,i)=>{const mean=h('div',{class:'mean'});
-  if(i===0){mean.append(...head('భావం','Meaning'),h('p',{class:'tl',lang:'te'},p.te),h('p',{class:'el'},match?en[0]:p.en))}
-  else{const m=img(src,'medal');m.style.objectPosition=['50% 12%','50% 50%','50% 80%','30% 30%','70% 60%'][i%5];mean.append(m,h('h3',{},bi(`${i}వ చరణం`,`Stanza ${i}`)),h('p',{class:'tl note',lang:'te'},'చరణం వారీ తెలుగు అర్థం ఇంకా లేదు; మొత్తం భావం పల్లవి పుటలో ఉంది.'),h('p',{class:'el'},match?en[i]:''))}
+  if(i===0)mean.append(...head('భావం','Meaning'),h('p',{class:'tl',lang:'te'},p.te),h('p',{class:'el'},match?en[0]:p.en));
+  else{const m=img(src,'medal');m.style.objectPosition=['50% 12%','50% 50%','50% 80%','30% 30%','70% 60%'][i%5];mean.append(m,h('h3',{},bi(`${i}వ చరణం`,`Stanza ${i}`)),h('p',{class:'tl note',lang:'te'},'తెలుగు భావం మొత్తం పాటకు, భావం పుటలో ఉంది.'),h('p',{class:'el'},match?en[i]:''))}
   spreads.push(spread(i?'song':'pallavi',page('l',...(i?[]:head('పల్లవి','Pallavi')),verse(b,i?'':'pal')),page('r',mean)))});
- spreads.push(spread('end',page('l',...head('ముగింపు','Signature'),verse(colo,'colo')),page('r',h('div',{class:'tpage'},img(src,'medal'),h('p',{class:'end'},'శుభం'),h('div',{class:'pn'},h('a',{class:'btn',href:'#/p/'+prev.n},'‹ '+prev.title.split(' ').slice(0,2).join(' ')),h('a',{class:'btn gold',href:'#/p/'+next.n},next.title.split(' ').slice(0,2).join(' ')+' ›')),h('a',{class:'btn',href:cHref(x.kind,x.key)},bi('విషయ సూచిక','Contents'))))));
+ spreads.push(spread('meaning',page('l',...head('భావం','Meaning'),h('p',{class:'tl',lang:'te'},p.te),h('p',{class:'note tl only-en'},'')),page('r',h('div',{class:'mean'},en.map(t=>h('p',{class:'el'},t))))));
+ spreads.push(spread('end',page('l',...head('ముగింపు','Signature'),verse(colo,'colo')),page('r',h('div',{class:'tpage'},img(src,'medal'),h('p',{class:'end'},'శుభం'),h('div',{class:'pn'},h('a',{class:'btn',href:'#/p/'+prev.n,onclick:()=>setCtx({kind:x.kind,key:x.key})},`‹ ${prev.n} ${prev.title.split(' ').slice(0,2).join(' ')}`),h('a',{class:'btn gold',href:'#/p/'+next.n,onclick:()=>setCtx({kind:x.kind,key:x.key})},`${next.n} ${next.title.split(' ').slice(0,2).join(' ')} ›`)),h('a',{class:'btn',href:back},bi('అరకు తిరిగి','Back to shelf'))))));
  spreads.push(spread('whole',page('l plate',painting(src,'')),page('r',verse(p.text,'whole'))));
- book=openBook({color:look(p.deity)[1],src,te:p.title,en:p.title_en,tabs:[['cover','ముఖచిత్రం','Cover'],['pallavi','పల్లవి','Pallavi'],['song','చరణాలు','Stanzas'],['end','ముగింపు','End'],['whole','అంతా ఒకేసారి','Whole song']],spreads});
- main.firstChild.querySelector('.bbar').before(h('div',{class:'songnav'},h('a',{class:'btn',href:'#/p/'+prev.n,'aria-label':'Previous song'},'‹ ',h('span',{},'ముందరి పాట')),h('a',{class:'where',href:cHref(x.kind,x.key)},h('b',{lang:'te'},info.te),h('small',{},`${k+1} / ${L.length} · విషయ సూచిక Contents`)),h('a',{class:'btn',href:'#/p/'+next.n,'aria-label':'Next song'},h('span',{},'తరువాతి పాట'),' ›')))}
-function collected(kind,key){const x=colInfo(kind,key);if(!x.L.length)return library();setCtx({kind,key});
- const entry=p=>h('a',{href:'#/p/'+p.n,onclick:()=>setCtx({kind,key})},h('i',{},String(p.n)),h('span',{},h('b',{lang:'te'},p.title),h('small',{},p.title_en)));
- const b=kind==='v'&&inBook(key),also=b?b.also.map(n=>by.get(n)):[];
- const face=page('l plate',h('div',{class:'tpage'},img(x.big,'face'),h('h1',{lang:'te'},x.te),h('span',{class:'en2'},x.en),x.line?h('small',{},x.line_te,h('br'),x.line):null,h('small',{},count(x.L.length)),kind==='v'?h('a',{class:'btn',href:'#/v'},bi('అన్ని పుస్తకాలు','All these books')):null));
- const spreads=[spread('list',face,page('r',...head('విషయ సూచిక','Contents'),h('div',{class:'toc'},x.L.map(entry))))];
- if(also.length)spreads.push(spread('also',page('l plate',painting(x.big,'')),page('r',...head('ఇవి కూడా చూడండి','See also'),h('div',{class:'toc'},also.map(entry)))));
- openBook({color:x.c,src:x.big,te:x.te,en:x.en,tabs:[['list','సూచిక','Contents'],...(also.length?[['also','ఇవీ చూడండి','See also']]:[])],spreads})}
-// ---------- every song, with search
-function all(){document.body.style.setProperty('--c','#4a1220');const list=h('div',{class:'all'}),count=h('p',{'aria-live':'polite'});
- const rows=D.map(p=>[p,h('a',{href:'#/p/'+p.n},h('img',{src:small(p),alt:'',loading:'lazy'}),h('span',{},h('b',{lang:'te'},p.title),h('small',{},`${p.n} · ${p.title_en}`)))]);
- const find=h('input',{type:'search',placeholder:'వెతకండి · search by word or number','aria-label':'Search songs',oninput:()=>draw()});
- const draw=()=>{const q=find.value.trim().toLowerCase(),L=rows.filter(([p])=>!q||`${p.n} ${p.title} ${p.title_en} ${p.text}`.toLowerCase().includes(q));list.replaceChildren(...L.map(r=>r[1]));count.textContent=`${L.length} సంకీర్తనలు`};draw();
- main.replaceChildren(h('section',{class:'band'},h('h2',{lang:'te'},'అన్ని సంకీర్తనలు'),h('p',{},'All songs'),find,count,list));scrollTo(0,0)}
+ book=openBook({color:look(p.deity)[1],src,te:p.title,en:p.title_en,tabs:[['cover','ముఖచిత్రం','Cover'],['pallavi','పల్లవి','Pallavi'],['song','చరణాలు','Charanams'],['meaning','భావం','Meaning'],['end','ముగింపు','End'],['whole','అంతా ఒకేసారి','Whole song']],spreads});
+ main.firstChild.querySelector('.bbar').before(h('div',{class:'songnav'},h('a',{class:'btn',href:'#/p/'+prev.n,'aria-label':'Previous book'},'‹ ',h('span',{},'ముందరిది')),h('a',{class:'where',href:back},h('b',{lang:'te'},`‹ ${info.te}`),h('small',{},`${k+1} / ${L.length} · అరకు తిరిగి Back to shelf`)),h('a',{class:'btn',href:'#/p/'+next.n,'aria-label':'Next book'},h('span',{},'తరువాతిది'),' ›')))}
 // ---------- frame and routes
 const LINKS=[['#/','గ్రంథాలయం','Library'],['#/all','అన్నీ','All'],['#/s/deity','దైవాలు','Deities'],['#/s/occasion','పండుగలు','Festivals'],['#/s/month','నెలలు','Months']];
 function chrome(){for(const id of['topnav','tabbar'])document.getElementById(id).replaceChildren(...LINKS.map(([u,t,e])=>h('a',{href:u,'aria-current':location.hash===u||(!location.hash&&u==='#/')?'page':null},t)));
- const link=(u,label,src,n)=>h('a',{href:u,'aria-current':decodeURIComponent(location.hash)===decodeURIComponent(u)?'page':null},src?h('img',{src,alt:''}):null,h('span',{},label),n?h('i',{},String(n)):null);
- document.getElementById('rail').replaceChildren(link('#/','గ్రంథాలయం · Library'),h('h3',{},'దైవాల పుస్తకాలు'),...keys('deity').map(k=>{const x=colInfo('deity',k);if(k!==VENK)return link(cHref('deity',k),k,x.pic,x.L.length);
-  return h('details',{open:innerWidth>1000?'':null},h('summary',{},h('img',{src:x.pic,alt:''}),h('span',{},k),h('i',{},String(x.L.length))),link('#/v','అన్ని పుస్తకాలు · All books'),...VB.map(b=>link(cHref('v',b.key),b.te,null,b.home.length)))}));
+ const link=(u,label,n)=>h('a',{href:u,'aria-current':decodeURIComponent(location.hash)===decodeURIComponent(u)?'page':null},h('span',{},label),n?h('i',{},String(n)):null);
+ document.getElementById('rail').replaceChildren(link('#/','గ్రంథాలయం · Library'),link('#/all','అన్ని పుస్తకాలు · All books',D.length),h('h3',{},'దైవాల అరలు'),...keys('deity').map(k=>{const n=collect('deity',k).length;if(k!==VENK)return link(cHref('deity',k),k,n);
+  return h('details',{open:innerWidth>1000?'':null},h('summary',{},h('span',{},k),h('i',{},String(n))),link('#/v','అన్ని అరలు · All shelves'),...VB.map(b=>link(cHref('v',b.key),b.te,b.home.length)))}));
  document.body.classList.remove('menu')}
-function route(){stop();stop=()=>{};const[,a,b,c]=location.hash.split('/');chrome();if(!a||a==='all'||a==='s')setCtx(null);
- const key=decodeURIComponent((a==='c'?c:b)||''),shelves={deities:'deity',themes:'theme',months:'month'};
- if(a==='p'&&by.has(+b))song(by.get(+b));else if(a==='v')b?collected('v',b):venkShelf();else if((a==='deity'&&key===VENK)||(a==='c'&&b==='deity'&&key===VENK))venkShelf();else if(a==='c')collected(b,key);else if(['deity','theme','month'].includes(a))collected(a,key);else if(a==='all'||a==='book')all();else library(a==='s'?b:shelves[a])}
+function route(){stop();stop=()=>{};watchers.forEach(o=>o.disconnect());watchers=[];const[,a,b,c]=location.hash.split('/');chrome();
+ const key=decodeURIComponent((a==='c'?c:b)||''),kind=a==='c'?b:a,shelves={deities:'deity',themes:'theme',months:'month'};
+ if(a==='p'&&by.has(+b))return song(by.get(+b));
+ if(a==='v')return b?shelfPage('v',b):venkShelf();
+ if(['deity','theme','month','occasion'].includes(kind))return kind==='deity'&&key===VENK?venkShelf():shelfPage(kind,key);
+ if(a==='all'||a==='book')return shelfPage('all','');
+ library(a==='s'?b:shelves[a])}
 document.getElementById('menu').onclick=()=>document.body.classList.toggle('menu');
 Promise.all(['data.json','pics/painted.json','pics/interim.json','books.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()))).then(([d,painted,interim,books])=>{D=d;by=new Map(d.map(p=>[p.n,p]));INT=interim;
  for(const s of books.songs)HOME[s.n]=s.home;VB=books.books.map(b=>({...b,home:books.songs.filter(s=>s.home===b.key).map(s=>s.n),also:books.songs.filter(s=>s.also.includes(b.key)).map(s=>s.n)}));PAINTED=painted.filter(n=>by.has(n));addEventListener('hashchange',route);route()});

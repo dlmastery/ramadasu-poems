@@ -30,3 +30,40 @@
 @media print{.songnav,#menu{display:none!important}}
 .pg2 .toc{grid-auto-rows:max-content;align-content:start}.pg2 .toc a{min-height:max-content}
 .shelf.wide>*{justify-content:flex-start}.shelf.wide>*::after{display:none}.shelf.wide .cv{flex:none}.shelf.wide{row-gap:36px}
+/* one book, one sankeertana: a standing book whose painting fills the cover */
+.wall,#venkrows,#deity{background:linear-gradient(#f7ead2,#efdcb8)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:0;row-gap:30px}
+.shelf>.bk{padding:8px 11px 22px;justify-content:flex-end;position:relative;display:flex;flex-direction:column;text-decoration:none;perspective:900px}
+.shelf>.bk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#d8a15c 0,#a8682d 22%,#6e3d18 60%,#3d2009);box-shadow:0 12px 14px -6px #0009}
+.shelf .cv{position:relative;aspect-ratio:2/3;width:100%;padding:0;overflow:hidden;border-radius:4px 12px 12px 4px;background:var(--d);box-shadow:-5px 0 0 var(--d),-7px 0 0 #0006,4px 0 0 #efdfba,7px 8px 18px #0007;transition:transform .3s,box-shadow .3s;transform-origin:50% 100%}
+.shelf .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shelf .cv::before{content:"";position:absolute;z-index:2;inset:6px;border:2px solid #f6c65c;border-radius:3px 8px 8px 3px;pointer-events:none;opacity:1;background:linear-gradient(90deg,#0007 0,#0000 7%)}
+.f1 .cv::before{border-style:double;border-width:5px}.f2 .cv::before{border-radius:90px 90px 6px 6px/60px 60px 6px 6px}.f3 .cv::before{inset:9px;border-color:#fff1c4;outline:2px solid var(--d);outline-offset:3px}
+.shelf .seal{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);min-width:64px;padding:5px 12px;border-radius:30px;font:700 19px/1.25 system-ui,sans-serif;color:#3a1d05;background:radial-gradient(circle at 35% 25%,#fff3c2,#f2bc3d 55%,#a9700f);box-shadow:0 0 0 2px #7a4a08,0 3px 8px #0009;text-align:center}
+.shelf .play{position:absolute;z-index:3;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#b3122f;color:#fff;font:14px/30px system-ui;text-align:center;box-shadow:0 0 0 2px #fff}
+.shelf .ttl{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:46px 12px 14px;text-align:center;background:linear-gradient(#0000,color-mix(in srgb,var(--d),#000 30%) 45%)}
+.shelf .cv b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 20px/1.35 H,serif;color:#ffe9ae;min-height:0;text-shadow:0 2px 4px #000}
+.shelf .cv small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.3;color:#fff;margin:3px 0 0}
+.shelf>.bk:hover .cv,.shelf>.bk:focus-visible .cv,.shelf>.bk:active .cv{transform:translateY(-10px) rotateY(-6deg);box-shadow:-5px 0 0 var(--d),0 0 0 3px #ffd873,0 0 34px 6px #ffc23a99,8px 16px 24px #0008}
+.shelf.strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(165px,19vw,215px);overflow-x:auto;padding-top:8px;scroll-snap-type:x proximity}.shelf.strip>*{scroll-snap-align:start}
+.rowshelf{margin-bottom:34px;min-width:0}.rowhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;text-decoration:none;min-height:46px;margin-bottom:8px}.rowhead h3{font-size:30px;color:#7a1128}.rowhead span{color:#8a4a12}
+/* the thirteen doors */
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 26px;margin-top:10px}
+.door{display:flex;flex-direction:column;text-decoration:none;color:#fff}
+.door .gate{display:block;aspect-ratio:3/4;border-radius:50% 50% 8px 8px/36% 36% 6px 6px;padding:10px;background:repeating-linear-gradient(115deg,#c9b394 0 9px,#b39b7a 9px 12px);box-shadow:inset 0 0 0 3px #7d674a,0 14px 24px -8px #000a;transition:transform .3s,box-shadow .3s}
+.door .gate img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:inherit;box-shadow:0 0 0 4px #f6b32c}
+.door .plaque{display:block;text-align:center;background:var(--d);margin:-18px 8px 0;position:relative;border-radius:12px;padding:12px 10px;box-shadow:inset 0 0 0 2px #f6c65c,0 8px 14px -6px #0008;flex:1}
+.door b{display:block;font:400 25px/1.35 H,serif;color:#ffe9ae}.door small{display:block;font-size:15px;line-height:1.3}.door i{display:inline-block;margin-top:6px;font-style:normal;background:#f6b32c;color:#260d0f;border-radius:20px;padding:1px 14px;font-size:15px}
+.door:hover .gate,.door:focus-visible .gate{transform:translateY(-8px);box-shadow:inset 0 0 0 3px #7d674a,0 0 40px 8px #ffc23aaa}
+/* the painted banner over a shelf */
+.banner{position:relative;min-height:clamp(260px,34vw,420px);display:flex;align-items:flex-end;background:var(--d);color:#fff;overflow:hidden}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.banner>div{position:relative;width:100%;padding:70px clamp(16px,4vw,56px) 20px;background:linear-gradient(#0000,color-mix(in srgb,var(--d),#000 35%) 55%)}
+.banner h2{font-size:clamp(36px,5vw,64px);color:#ffe9ae;text-shadow:0 3px 8px #000}.banner .btn{background:#0007;margin-bottom:12px}.banner .sl{display:grid;font-size:17px;max-width:46em}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.signs a{display:block;text-decoration:none;background:var(--d);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:inset 0 0 0 2px #f6b32cb0}.signs b{display:block;font:400 22px/1.4 H,serif;color:var(--gold)}.signs span{font-size:15px}
+.more{display:flex;margin:24px auto 0;color:#7a1128}.also{margin-top:40px}.also h3{font-size:28px;color:#7a1128;margin-bottom:14px}.band input[type=search]{margin-bottom:22px}
+.hero input[type=search]{margin:0 0 16px}
+.tpage .num{font:600 44px/1.1 system-ui,sans-serif;color:#8a4a12;letter-spacing:2px}
+.pn .btn{font-size:17px}
+@media(max-width:700px){.band.wall,#venkrows,#deity,#venk{padding-left:8px;padding-right:8px}.shelf:not(.strip){grid-template-columns:repeat(2,minmax(0,1fr))}.shelf>.bk{padding:8px 9px 22px}.shelf.strip{grid-auto-columns:45vw}.shelf .cv b{font-size:18px}.shelf .seal{font-size:16px;min-width:54px}.shelf .cv small{font-size:12px}.rowhead h3{font-size:25px}.doors{grid-template-columns:1fr 1fr;gap:24px 12px}.door b{font-size:20px}.door .plaque{margin:-14px 2px 0;padding:10px 6px}}
+@media (prefers-reduced-motion:reduce){.shelf .cv,.door .gate{transition:none}}
