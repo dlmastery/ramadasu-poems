@@ -67,3 +67,17 @@
 .pn .btn{font-size:17px}
 @media(max-width:700px){.band.wall,#venkrows,#deity,#venk{padding-left:8px;padding-right:8px}.shelf:not(.strip){grid-template-columns:repeat(2,minmax(0,1fr))}.shelf>.bk{padding:8px 9px 22px}.shelf.strip{grid-auto-columns:45vw}.shelf .cv b{font-size:18px}.shelf .seal{font-size:16px;min-width:54px}.shelf .cv small{font-size:12px}.rowhead h3{font-size:25px}.doors{grid-template-columns:1fr 1fr;gap:24px 12px}.door b{font-size:20px}.door .plaque{margin:-14px 2px 0;padding:10px 6px}}
 @media (prefers-reduced-motion:reduce){.shelf .cv,.door .gate{transition:none}}
+/* the poet's videos */
+.player{width:min(900px,96vw);max-height:94vh;border:0;border-radius:16px;padding:14px;background:#1c0a0d;color:#fff}.player::backdrop{background:#000c}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.phead b{font:400 21px/1.4 H,serif;color:#ffe9ae}.phead button{min-width:46px;padding:0;flex:none}
+.frame{aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}.frame.tall{aspect-ratio:9/16;height:min(68vh,640px);margin:auto}.frame iframe{width:100%;height:100%;border:0}
+.plist{display:grid;gap:6px;margin-top:10px;max-height:22vh;overflow:auto}.plist button{justify-content:flex-start;text-align:left;border-radius:10px;font-size:16px;line-height:1.4}.plist [aria-pressed=true]{background:var(--gold);color:#260d0f}.player p{margin-top:10px;text-align:center}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}.vgrid.tall{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.vc{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;border:0;border-radius:14px;padding:8px;background:#fffaf0;color:#4a1220;box-shadow:0 6px 14px -8px #0009}.vc:hover{box-shadow:0 0 0 3px #ffd873,0 0 26px 4px #ffc23a88}
+.vt{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.vc.tall .vt{aspect-ratio:3/4}.vt img{width:100%;height:100%;object-fit:cover}.vc b{font:400 18px/1.45 H,serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.vt .seal{position:absolute;left:8px;top:8px;border-radius:20px;padding:2px 10px;font:700 15px/1.4 system-ui;color:#3a1d05;background:#f2bc3d}.vt .play{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#b3122f;color:#fff;font:15px/36px system-ui;box-shadow:0 0 0 2px #fff}.vt .n{position:absolute;right:8px;top:8px;background:#000c;color:#fff;border-radius:20px;padding:0 10px;font:600 14px/1.8 system-ui}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}.chips button{flex:none;font-size:16px;color:#5a1620}.chips [aria-pressed=true]{background:#7a1128;color:#fff;border-color:#7a1128}.plinks{margin-bottom:14px;color:#7a1128}.banner .row{margin-bottom:12px}
+.soon-tag{font:400 30px/1.4 H,serif;color:#b0601a}
+#rail a[target]{color:#ffd98a}footer a{color:#ffd98a}
+@media(max-width:700px){.vgrid{grid-template-columns:1fr}.vgrid.tall{grid-template-columns:1fr 1fr;gap:10px}#tabbar a{font-size:15px}}
+.banner .btn.gold{background:var(--gold);color:#260d0f}
